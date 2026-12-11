@@ -151,40 +151,4 @@ choisie. Certains navigateurs masquent cette API : dans ce cas la sélection
 native n'est pas disponible et le lecteur indique la limitation ; essayez un
 navigateur avec prise en charge HLS.js.
 
-## Le master playlist
 
-Le script génère notamment :
-
-```m3u8
-#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="audio",NAME="Français",LANGUAGE="fr",DEFAULT=YES,AUTOSELECT=YES,URI="audio/fr/playlist.m3u8"
-#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="audio",NAME="English",LANGUAGE="en",DEFAULT=NO,AUTOSELECT=YES,URI="audio/en/playlist.m3u8"
-#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="audio",NAME="العربية",LANGUAGE="ar",DEFAULT=NO,AUTOSELECT=YES,URI="audio/ar/playlist.m3u8"
-#EXT-X-STREAM-INF:BANDWIDTH=5000000,RESOLUTION=1920x1080,AUDIO="audio"
-video/playlist.m3u8
-```
-
-Les URI sont relatives au master. `AUDIO="audio"` relie la variante vidéo au
-groupe de renditions alternatives ; le français est la sélection par défaut.
-La résolution est calculée depuis le fichier vidéo source.
-
-## Limites du prototype
-
-- Les médias de démonstration ne sont pas fournis : ajoutez vos quatre fichiers
-  avant d'essayer la lecture réelle.
-- Le pipeline sort une rendition vidéo unique, sans adaptation multi-débit.
-- Le script suppose qu'une seule piste vidéo et une seule piste audio par
-  fichier source sont à utiliser.
-- Le padding/coupage aligne les durées, mais ne répare pas les écarts de
-  synchronisation de voix internes.
-- Les fichiers audio/vidéo générés peuvent être volumineux ; ils sont ignorés
-  par Git et ne sont pas inclus au dépôt.
-
-## Évolutions possibles vers Daki Farm
-
-- Stocker plusieurs renditions vidéo adaptatives et les différentes langues
-  dans un pipeline d'encodage de production.
-- Gérer les sous-titres, les métadonnées éditoriales et les langues par contenu.
-- Héberger les flux derrière un CDN, avec contrôle d'accès, observabilité et
-  stratégie de cache adaptés à l'infrastructure Daki Farm.
-- Ajouter des validations automatisées de synchronisation et de conformité
-  HLS avant publication.
