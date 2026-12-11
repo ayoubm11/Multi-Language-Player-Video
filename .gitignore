@@ -1,0 +1,17 @@
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Generated HLS segments and playlists are derived from local source media.
+public/media/hls/**
+!public/media/hls/.gitkeep
+!public/media/hls/video/
+!public/media/hls/audio/
+!public/media/hls/audio/fr/
+!public/media/hls/audio/en/
+!public/media/hls/audio/ar/
+!public/media/hls/**/.gitkeep
+
+# Never commit the large source media files.
+public/media/source/*
+!public/media/source/README.md
